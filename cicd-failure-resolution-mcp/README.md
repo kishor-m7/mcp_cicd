@@ -260,32 +260,6 @@ npx -y $inspector --cli uv run cicd-mcp --method prompts/get --prompt-name troub
 uv run pytest -v
 ```
 
-Result on Linux: **89 passed** on Python 3.11, 3.12 and 3.13.
-
-## Example
-
-Input: `analyze_pipeline_logs` with `sample_logs/dependency_failure.log`.
-Output (shortened):
-
-```json
-{
-  "failure_category": "Dependency Failure",
-  "confidence": "high",
-  "error_summary": "2026-12-21T11:02:13Z [test] ModuleNotFoundError: No module named 'requests'",
-  "root_cause": "A Python module needed by the job is not installed in the environment running it.",
-  "matched_rules": ["python-module-not-found", "python-import-error"],
-  "report_id": 1,
-  "analysis_method": "rule-based"
-}
-```
-
-| Sample log | Category | Main rule |
-|---|---|---|
-| build_failure.log | Build Failure | python-syntax-error |
-| dependency_failure.log | Dependency Failure | python-module-not-found |
-| test_failure.log | Test Failure | assertion-failure |
-| deployment_failure.log | Deployment Failure | deployment-timeout |
-
 ## MCP communication lifecycle
 
 Connect, discover (`tools/list`), call (`tools/call`), respond, close. The
@@ -329,14 +303,5 @@ git push -u origin main
 - Local single-user STDIO only, with no authentication.
 - History has no automatic cleanup.
 
-## Future enhancements
 
-- AI-backed `LogAnalyzer` for unknown failures.
-- Fetch logs from GitLab CI or Jenkins (GitHub Actions is supported).
-- User-defined rules in a configuration file.
-- Group recurring failures and record which fix worked.
-- Streamable HTTP transport with authentication.
 
-## License
-
-MIT. Replace the copyright holder in `LICENSE` with your name if required.
