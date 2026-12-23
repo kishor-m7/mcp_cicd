@@ -122,8 +122,12 @@ pytest
 ## Running the MCP server
 
 ```powershell
-uv run cicd-mcp
+uv run python -m cicd_mcp.server
 ```
+
+*(On Windows with Application Control / Smart App Control enabled, running via
+`python -m cicd_mcp.server` avoids unsigned `.venv\Scripts\*.exe` script
+wrappers that may be blocked with `os error 4551`.)*
 
 The server waits for JSON-RPC on stdin, so it appears idle. That is normal.
 Stop it with `Ctrl+C`. Logs go to stderr.
@@ -141,7 +145,7 @@ To add it to a desktop AI host that uses an `mcpServers` config (not tested):
   "mcpServers": {
     "cicd": {
       "command": "uv",
-      "args": ["--directory", "C:\\path\\to\\cicd-failure-resolution-mcp", "run", "cicd-mcp"]
+      "args": ["--directory", "C:\\path\\to\\cicd-failure-resolution-mcp", "run", "python", "-m", "cicd_mcp.server"]
     }
   }
 }
@@ -179,23 +183,24 @@ $env:GITHUB_TOKEN = Read-Host "Paste token"
 Pass your repository name, GitHub URL, or a specific GitHub Actions run URL:
 
 ```powershell
-.\.venv\Scripts\python.exe -m cicd_mcp.cli https://github.com/OWNER/REPO
+uv run python -m cicd_mcp.cli https://github.com/OWNER/REPO
 # or a specific failed run URL:
-.\.venv\Scripts\python.exe -m cicd_mcp.cli https://github.com/OWNER/REPO/actions/runs/123456789
+uv run python -m cicd_mcp.cli https://github.com/OWNER/REPO/actions/runs/123456789
 # or run interactively (prompts for URL and hidden token if not set):
-.\.venv\Scripts\python.exe -m cicd_mcp.cli
+uv run python -m cicd_mcp.cli
 # view saved real-repo reports from data\failure_reports.db:
-.\.venv\Scripts\python.exe -m cicd_mcp.cli --history
+uv run python -m cicd_mcp.cli --history
 ```
 
-If no `cicd-mcp` server process is running, you can also run `uv sync` once
-and then use `uv run cicd-github ...` directly.
+*(This avoids Windows Application Control `os error 4551` on generated `.exe`
+shims; you can also invoke `.\.venv\Scripts\python.exe -m cicd_mcp.cli ...`
+directly.)*
 
 ### Option B: Run via MCP Inspector or an MCP client
 
 ```powershell
 $inspector = "@modelcontextprotocol/inspector@2.20.0"
-npx -y $inspector --cli -e "GITHUB_TOKEN=$env:GITHUB_TOKEN" uv run cicd-mcp --method tools/call --tool-name analyze_github_run --tool-arg repository=https://github.com/OWNER/REPO
+npx -y $inspector --cli -e "GITHUB_TOKEN=$env:GITHUB_TOKEN" uv run python -m cicd_mcp.server --method tools/call --tool-name analyze_github_run --tool-arg repository=https://github.com/OWNER/REPO
 ```
 
 Add `run_id=123456789` after `repository=...` to pick a run (or pass the full

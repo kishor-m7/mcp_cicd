@@ -167,7 +167,16 @@ class GitHubClient:
                 404: "Not found. Check the name, and that the token can access this repository.",
                 410: "These logs have expired or were deleted.",
             }
-            raise GitHubError(f"GitHub returned {exc.code}. {hints.get(exc.code, '')}") from exc
+            detail = ""
+            try:
+                raw_body = exc.read(1024).decode("utf-8", errors="replace").strip()
+                if raw_body:
+                    parsed = json.loads(raw_body)
+                    if isinstance(parsed, dict) and parsed.get("message"):
+                        detail = f" ({parsed['message']})"
+            except (OSError, json.JSONDecodeError, ValueError):
+                pass
+            raise GitHubError(f"GitHub returned {exc.code}{detail}. {hints.get(exc.code, '')}") from exc
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             raise GitHubError(f"Could not reach GitHub: {exc}") from exc
 
