@@ -1,0 +1,6 @@
+# pip alternative to uv:
+#   pip install -r requirements.txt
+#   pip install -e . --no-deps
+mcp[cli]>=2.4,<3
+pydantic>=2.12,<3
+pytest>=9,<10

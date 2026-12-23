@@ -1,0 +1,8 @@
+2026-12-20T09:14:02Z [build] Step 1/6 : FROM python:3.12-slim
+2026-12-20T09:14:05Z [build] Step 4/6 : RUN python -m compileall -q app/
+2026-12-20T09:14:06Z [build] WARNING: pip is running as the root user
+2026-12-20T09:14:07Z [build]   File "app/orders.py", line 42
+2026-12-20T09:14:07Z [build]     def total(items)
+2026-12-20T09:14:07Z [build] SyntaxError: expected ':'
+2026-12-20T09:14:08Z [build] ERROR: failed to solve: process "/bin/sh -c python -m compileall -q app/" did not complete successfully: exit code: 1
+2026-12-20T09:14:08Z [build] ##[error]Docker build failed

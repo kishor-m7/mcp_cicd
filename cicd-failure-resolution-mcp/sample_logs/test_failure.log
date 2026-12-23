@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+collected 24 items
+tests/test_cart.py ...F.....                                             [ 37%]
+=================================== FAILURES ===================================
+______________________________ test_apply_discount _____________________________
+    def test_apply_discount():
+>       assert apply_discount(200, 10) == 180
+E       assert 190 == 180
+E        +  where 190 = apply_discount(200, 10)
+tests/test_cart.py:18: AssertionError
+=============================== warnings summary ===============================
+DeprecationWarning: datetime.utcnow() is deprecated
+=========================== short test summary info ============================
+FAILED tests/test_cart.py::test_apply_discount - assert 190 == 180
+========================= 1 failed, 23 passed in 2.41s =========================

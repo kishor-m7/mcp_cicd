@@ -1,0 +1,6 @@
+2026-12-22T18:30:00Z [deploy] Applying release web:1.8.0 to staging
+2026-12-22T18:30:05Z [deploy] Waiting for rollout: 0 of 3 replicas available
+2026-12-22T18:31:10Z [deploy] WARNING: readiness probe slow to respond
+2026-12-22T18:33:00Z [deploy] Get "http://10.0.3.7:8080/health": dial tcp 10.0.3.7:8080: connect: connection refused
+2026-12-22T18:40:05Z [deploy] error: timed out waiting for the condition on deployments/web
+2026-12-22T18:40:05Z [deploy] ##[error]Deployment timeout after 600s; release not healthy

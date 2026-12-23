@@ -1,0 +1,7 @@
+2026-12-21T11:02:10Z [test] Run pytest -q
+2026-12-21T11:02:13Z [test] ImportError while importing test module 'tests/test_api.py'.
+2026-12-21T11:02:13Z [test] Traceback (most recent call last):
+2026-12-21T11:02:13Z [test]   File "tests/test_api.py", line 3, in <module>
+2026-12-21T11:02:13Z [test]     import requests
+2026-12-21T11:02:13Z [test] ModuleNotFoundError: No module named 'requests'
+2026-12-21T11:02:14Z [test] ##[error]Process completed with exit code 2.
